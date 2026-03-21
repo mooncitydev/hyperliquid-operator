@@ -9,12 +9,8 @@ from app.config import get_settings
 
 
 def normalize_symbol(symbol: str) -> str:
-    """Normalize to Hyperliquid perp format: BASE/USDC:USDC."""
-    s = symbol.strip().upper()
-    if s.endswith(":USDC"):
-        return s
-    base = s.split("/")[0].split(":")[0]
-    return f"{base}/USDC:USDC"
+    """Return symbol as is, avoid mangling HIP-3/Builder symbols."""
+    return symbol.strip().upper()
 
 
 class HyperliquidClient:
