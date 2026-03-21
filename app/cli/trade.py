@@ -43,13 +43,18 @@ def _trade_cmd(
                 input_data={"symbol": result["symbol"], "size": size},
                 suggestion="reduce size or adjust risk config",
             )
+        
+        # ACTUALLY EXECUTE if not dry run
+        if not is_dry and result["approved"]:
+            result = execute_manual_trade(side, symbol, size, dry_run_override=False)
+
         emit_json({
             "action": side,
             "symbol": result["symbol"],
             "size": result["size"],
             "estimated_cost": result.get("estimated_cost"),
             "risk_check": result["risk_check"],
-            "would_execute": result["executed"] if not is_dry else False,
+            "executed": result["executed"],
             "dry_run": is_dry,
         })
         return
