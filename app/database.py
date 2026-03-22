@@ -52,6 +52,11 @@ CREATE TABLE IF NOT EXISTS bot_state (
     value TEXT NOT NULL,
     updated_at TEXT DEFAULT (datetime('now'))
 );
+
+CREATE INDEX IF NOT EXISTS idx_trades_symbol     ON trades  (symbol);
+CREATE INDEX IF NOT EXISTS idx_trades_created_at ON trades  (created_at);
+CREATE INDEX IF NOT EXISTS idx_signals_symbol    ON signals (symbol);
+CREATE INDEX IF NOT EXISTS idx_signals_created_at ON signals (created_at);
 """
 
 
@@ -70,7 +75,7 @@ async def init_db() -> None:
     await _conn.execute("PRAGMA busy_timeout = 5000")
     for stmt in SCHEMA.strip().split(";"):
         stmt = stmt.strip()
-        if stmt and "CREATE TABLE" in stmt:
+        if stmt and any(kw in stmt for kw in ("CREATE TABLE", "CREATE INDEX", "PRAGMA")):
             await _conn.execute(stmt)
     await _conn.commit()
 
