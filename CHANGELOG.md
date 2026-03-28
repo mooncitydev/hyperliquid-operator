@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.3] - 2026-03-29
+
+### Added
+
+- **CI**: GitHub Actions workflow runs `ruff check` and `pytest` on push and pull requests to `main`.
+- **Tests**: `tests/test_database.py` covers SQLite helpers (trades, signals, P&L summary, bot state, idempotent `init_db`).
+- **Pytest**: `asyncio_mode = auto` and `testpaths` in `pyproject.toml` for async database tests.
+
 ## [0.1.2] - 2026-02-27
 
 ### Code review v2
